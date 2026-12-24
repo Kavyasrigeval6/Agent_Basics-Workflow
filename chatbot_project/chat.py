@@ -9,11 +9,11 @@ st.title("Chatbot...")
 st.header("Hi!")
 
 if "messages" not in st.session_state:
- st.session_state.messages=st.session_state.messages
+ st.session_state.messages=[]
 if "input_tokens" not in st.session_state:
-   st.session_state.input_tokens=st.session_state.input_tokens[-25:]
+   st.session_state.input_tokens=[]
 if "output_tokens" not in st.session_state:
-    st.session_state.output_tokens= st.session_state.output_tokens[-25:]
+    st.session_state.output_tokens=[]
 if "total_cost" not in st.session_state:
    st.session_state.total_cost=0.0
 
@@ -70,9 +70,9 @@ if question:
   st.error(f"Timeout Error: {te}")
  except RateLimitError as re:
   st.error(f"Rate Limit Error: {re}")
-st.session_state.messages=st.session_state.messages[-50:]
-st.session_state.input_tokens=st.session_state.input_tokens[-25:]
-st.session_state.output_tokens=st.session_state.output_tokens[-25:]
+#st.session_state.messages=st.session_state.messages[-50:]
+#st.session_state.input_tokens=st.session_state.input_tokens[-25:]
+# st.session_state.output_tokens=st.session_state.output_tokens[-25:]
 
 
 

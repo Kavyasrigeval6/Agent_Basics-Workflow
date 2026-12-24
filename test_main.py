@@ -3,9 +3,7 @@ from main import app
 
 client=TestClient(app)
 
-def test_disp():
-    response=client.get("/users")
-    assert response.status_code==204
+
 
 def test_add():
     response=client.post("/users",json=[{
@@ -26,6 +24,9 @@ def test_add():
     "age": 52
    }])
     assert response.status_code==201
+def test_disp():
+    response=client.get("/users")
+    assert response.status_code==204
 
 def test_getuser():
     response=client.get("/users/2")

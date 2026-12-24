@@ -1,0 +1,13 @@
+Introduction to Artificial Intelligence
+Artificial Intelligence is a branch of computer science that focuses on creating machines capable of performing tasks that typically require human intelligence. 
+These tasks include learning, problem-solving, decision-making, and understanding natural language.
+Machine learning is a subset of artificial intelligence. 
+It allows computers to learn patterns from data and improve their performance without being explicitly programmed for every task. 
+Machine learning algorithms are used in recommendation systems, fraud detection, image recognition, and many other applications.
+Deep learning is a specialized area of machine learning that uses artificial neural networks. These networks are inspired by the structure of the human brain. 
+Deep learning is widely used in speech recognition, computer vision, language translation, and generative AI.
+Natural Language Processing, also known as NLP, enables computers to understand, interpret, and generate human language. Chatbots, virtual assistants, language translators, and text summarization tools use NLP techniques.
+Generative AI is a technology that can create new content such as text, images, audio, and code. Large Language Models are an important part of generative AI. 
+They are trained on large amounts of text data to understand language patterns and generate human-like responses.
+Retrieval-Augmented Generation, commonly called RAG, combines information retrieval with language generation. 
+It retrieves relevant information from external documents and provides that information to a language model as context. This helps language models answer questions using specific knowledge sources.
