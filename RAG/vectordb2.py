@@ -18,7 +18,6 @@ response= client.embeddings.create(
     input=fixed_chunks
 )
 embeddings=[item.embedding for item in response.data]
-documents=[]
 Pinecone_key=os.getenv("Pinecone_Key")
 P_client=Pinecone(api_key=Pinecone_key)
 index=P_client.index(host="https://rag-documents-ud8tywj.svc.aped-4627-b74a.pinecone.io")
@@ -31,20 +30,47 @@ for i in range(len(fixed_chunks)):
         "embedding":embeddings[i],
         "source":"text.txt"
     })
-print(documents[0])
-print(type(documents[0]["_id"]))
+#print(documents[0])
+#print(type(documents[0]["_id"]))
 index.documents.upsert(
     namespace="rag-data",
     documents=documents
 )
-question="What is Machine Learning"
-response= client.embeddings.create(
+while True: 
+ question=input("User: ")
+ if question=="exit":
+    break
+ response= client.embeddings.create(
     model="openai/text-embedding-3-small",
     input=question
-)
-query=response.data[0].embedding
-response=client.responses.create(
+ )
+#print(response.data)
+#print(response.data[1])
+ query=response.data[0].embedding#input for vdb search
+ results=index.documents.search(
+    namespace="rag-data", 
+    top_k=2,
+    score_by=[{
+        "type":"dense_vector",
+        "fields":["embedding"],
+        "values":query    
+        }],
+    include_fields=["title","body","source"]
+ )
+#print(type(results))
+#print(dir(results))
+#print(results.model_dump())
+ retrieved=[]
+ for match in results.matches:
+   data=match.to_dict()
+   retrieved.append(data["body"])
+ response=client.responses.create(
     model="gpt-4o-mini",
-    input=question
-)
-print(response.output_text)
+    input=f"""Answer to the user's questions.
+              provided answers from the given content {retrieved}
+              user question {question}.
+              provide relevant answer.
+              if answer is not available in content, 
+              explain them that you don't have sufficient information"""
+ )
+ print("Assistant: ",response.output_text)
