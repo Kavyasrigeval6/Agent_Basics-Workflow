@@ -8,15 +8,14 @@ client=OpenAI(base_url="https://openrouter.ai/api/v1",api_key=router_key)
 fixed_chunks=[]
 with open("c:\\Users\\KAVYASRI-G6\\AI_Learning\\RAG\\text.txt","r", encoding="utf-8") as file:
     text=file.read().split()
-chunk=[]
 for i in range(0,len(text),100):
    chunk=" ".join(text[i:i+100])
    fixed_chunks.append(chunk)
-   chunk=[]
 response= client.embeddings.create(
     model="openai/text-embedding-3-small",
     input=fixed_chunks
 )
+#print(response.data)
 embeddings=[item.embedding for item in response.data]
 Pinecone_key=os.getenv("Pinecone_Key")
 P_client=Pinecone(api_key=Pinecone_key)
@@ -71,6 +70,6 @@ while True:
               user question {question}.
               provide relevant answer.
               if answer is not available in content, 
-              explain them that you don't have sufficient information"""
+              tell that you don't have sufficient information"""
  )
  print("Assistant: ",response.output_text)

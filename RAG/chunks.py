@@ -30,15 +30,11 @@ content=docs[0].page_content##entire content will be as a string
 chunk=content.split("\n")##separated as each line
 #print(chunk)
 #########
-#current_chunk=[]
+current_chunk=[]
+counter=0
+content=""
 for line in chunk:
     if line.startswith("#"):
-     current_chunk=[]
-     current_chunk=" ".join(line)
-    else:
-     current_chunk=" ".join(line) 
-    heading_chunks.append(current_chunk)
-   
-        
+             
 print(heading_chunks)
 
