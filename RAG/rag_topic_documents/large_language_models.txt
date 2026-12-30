@@ -1,0 +1,16 @@
+# Large Language Models
+A large language model (LLM) is a machine learning model trained to process and generate human language. Many modern LLMs use the Transformer architecture. 
+They are commonly trained to predict the next token in a sequence. Through training on large text collections, 
+they learn statistical relationships that help them generate coherent responses, summarize information, translate text, and assist with code.
+A token is a unit of text processed by a language model. A token may represent a whole word, part of a word, punctuation, or another text unit. 
+Tokenization converts text into token IDs that the model can process. The number of tokens in a prompt and response matters because models have context-window limits and API usage may be priced by token counts.
+The context window is the amount of tokenized information a model can consider in a single interaction. It may include instructions, conversation history, retrieved documents, 
+and the requested output. Temperature influences the randomness of token selection: lower values generally produce more predictable responses, while higher values can produce more varied responses. 
+Maximum output tokens limit the length of a generated response.
+
+An embedding model converts text into a numerical vector. Texts with related meanings may have vectors that are close under a similarity measure such as cosine similarity. 
+Embeddings are useful for semantic search, clustering, recommendations, and retrieval-augmented generation. An embedding model and a generation model perform different roles: one represents text as vectors, while the other generates content.
+
+Limitations of LLMs:
+
+LLMs can produce fluent but incorrect answers, a problem often called hallucination. Their knowledge may be incomplete or outdated, and they may misunderstand ambiguous instructions. They do not automatically verify every claim they generate. Grounding responses in trusted sources, using tools when appropriate, evaluating outputs, and applying human review can reduce risk.

@@ -1,0 +1,27 @@
+# Retrieval-Augmented Generation
+
+Retrieval-augmented generation (RAG) is an approach that combines information retrieval with a generative language model. Before answering a question, the application searches a collection of external documents for relevant passages. It then supplies those passages to the language model as context. RAG can help an application answer questions about private, specialized, or frequently updated information without retraining the language model for every document change.
+
+# The Ingestion Pipeline
+
+The ingestion pipeline prepares source documents for search. It loads documents from sources such as text files, PDFs, or web pages. The content is divided into smaller pieces called chunks. An embedding model converts each chunk into a vector, and the application stores the vector together with the chunk text and metadata in a vector database. Metadata may include the source filename, page number, heading, document date, or category.
+
+# Chunking and Embeddings
+
+Chunking divides a long document into manageable passages. Very small chunks may omit useful surrounding information, while very large chunks may contain unrelated material. Fixed-size chunking uses a target length and may include overlap between adjacent chunks. Heading-based chunking uses document structure to keep related content together. Embeddings represent the meaning of chunks as vectors so that semantically related questions and passages can be matched.
+
+# The Retrieval and Generation Pipeline
+
+When a user asks a question, the application converts the question into an embedding using a compatible embedding model. It searches the vector database for relevant chunks, often retrieving the top-k results. The application combines the retrieved text into a context section and sends that context, the question, and clear instructions to the language model. The model then generates an answer based on the supplied context.
+
+# Citations and Source Metadata
+
+A RAG application should preserve source metadata when it stores each chunk. For a text or Markdown document, metadata can include the filename and heading. For a PDF, it can include the filename and page number. After retrieval, the application can return these details alongside the generated answer. Citations should be linked to the actual retrieved chunks rather than invented by the language model.
+
+# Reducing Hallucinations
+
+A prompt can instruct the language model to answer only from the retrieved context and to say that it does not know when the context does not contain the answer. This instruction helps, but it does not guarantee that hallucinations will never occur. Retrieval quality should also be checked. A system can reject weak matches using a threshold, inspect whether the retrieved passages address the question, and evaluate answers against trusted reference information.
+
+# Evaluating a RAG System
+
+RAG evaluation should examine retrieval and answer generation separately. Retrieval evaluation asks whether the correct passages appear among the retrieved results. Metrics can include Precision at K, Recall at K, and Mean Reciprocal Rank. Answer evaluation checks correctness, relevance, faithfulness to the retrieved context, and citation accuracy. Developers can test different chunk sizes, overlap values, embedding models, similarity thresholds, and top-k settings to improve performance.

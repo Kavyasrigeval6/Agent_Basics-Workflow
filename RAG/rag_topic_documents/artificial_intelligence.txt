@@ -1,0 +1,18 @@
+# Artificial Intelligence
+Artificial intelligence (AI) is a field of computer science focused on building systems that perform tasks that normally require human intelligence. 
+These tasks can include understanding language, recognizing images, solving problems, making predictions, and planning actions. 
+AI systems may use rules written by people, statistical methods, machine learning, or a combination of techniques.
+
+Types of Artificial Intelligence:
+Narrow AI is designed to perform a specific task, such as recommending a film, detecting spam, or recognizing speech. It does not automatically have the broad abilities of a human. 
+Artificial general intelligence (AGI) is a proposed form of AI that could learn and perform a wide range of intellectual tasks at a human-like level.
+ AGI remains a research concept rather than an established, generally available technology.
+
+Common Applications of AI:
+AI is used in healthcare to help analyze medical images and prioritize cases. In banking, it can help identify unusual transactions. 
+In transportation, AI can support route planning and driver-assistance systems. Recommendation systems use AI to suggest products, music, or videos based on patterns in user activity.
+
+Benefits and Limitations of AI
+AI can process large amounts of information quickly, automate repetitive tasks, and help people make decisions. However, AI systems can make mistakes, 
+reflect biases in their data, or behave unreliably when used outside the conditions for which they were designed. Human oversight, testing, privacy protection, 
+and clear accountability are important when deploying AI.

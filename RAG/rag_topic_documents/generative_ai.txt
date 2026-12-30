@@ -1,0 +1,19 @@
+# Generative Artificial Intelligence
+Generative AI is a category of artificial intelligence that creates new content based on patterns learned from training data. It can generate text, images, audio, video, and software code. 
+A generative model does not simply look up a stored answer; it uses learned statistical patterns to produce an output in response to an input or prompt.
+Generative AI models are trained on large collections of examples. During training, a model learns patterns and relationships in the data. At inference time, it receives an input such as a text prompt and generates an output. 
+The quality of the result depends on the model, its training, the prompt, and any additional context or tools provided to it.
+
+Generative AI Applications
+Text generation systems can draft summaries, explanations, and emails. Image generation systems can create illustrations from text descriptions. 
+Audio models can transcribe speech or generate spoken content. Code assistants can explain code, suggest changes, and generate example programs. These systems can support creative and professional work, 
+but their outputs should be reviewed.
+
+A prompt is the instruction or input given to a generative model. A useful prompt often explains the task, supplies relevant context, states constraints, 
+and describes the desired output format. Context can include examples, reference documents, or conversation history. Clear instructions can improve consistency, 
+but prompting alone cannot guarantee factual accuracy.
+
+Risks and Responsible Use:
+Generative AI may produce incorrect statements, fabricated references, biased content, or outputs that expose sensitive information if used carelessly. 
+Users should verify important claims, protect confidential data, respect intellectual property, and apply human review in high-impact settings. 
+Organizations should define acceptable-use rules and evaluate systems before deployment.

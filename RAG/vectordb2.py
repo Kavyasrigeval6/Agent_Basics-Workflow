@@ -57,7 +57,7 @@ while True:
     include_fields=["title","body","source"]
  )
 #print(type(results))
-#print(dir(results))
+ print(dir(results))
 #print(results.model_dump())
  retrieved=[]
  for match in results.matches:

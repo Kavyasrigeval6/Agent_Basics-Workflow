@@ -1,0 +1,12 @@
+# Machine Learning
+
+Machine learning (ML) is a branch of artificial intelligence in which computer systems learn patterns from data and use those patterns to make predictions or decisions. 
+Instead of writing a separate rule for every situation, developers train a model using examples. The model adjusts its internal parameters during training to reduce the difference between its predictions and the expected results.
+Supervised learning uses labelled examples. Each training example contains input data and a known target or answer. Classification predicts a category, such as whether an email is spam. 
+Regression predicts a numerical value, such as the expected price of a house. The model learns the relationship between inputs and targets and is evaluated on data it did not train on.
+Unsupervised learning works with data that does not have target labels. Clustering is a common technique that groups similar data points, while dimensionality reduction represents data using fewer variables. 
+Reinforcement learning trains an agent to choose actions through interaction with an environment. The agent receives rewards or penalties and learns a policy intended to maximize long-term reward.
+A dataset is commonly divided into training, validation, and test sets. The training set is used to fit model parameters. The validation set helps compare models and tune settings. 
+The test set provides a final estimate of performance on unseen data. Data leakage occurs when information from outside the training process improperly influences the model, producing overly optimistic evaluation results.
+Overfitting happens when a model learns the training examples too closely, including noise, and performs poorly on new data. Underfitting happens when a model is too simple to capture important patterns. 
+Techniques such as regularization, cross-validation, feature selection, and collecting representative data can help improve generalization.
